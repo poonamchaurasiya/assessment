@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cart</title>
+</head>
+<body>
+
+<a href="index.html">Continue Shopping</a>
+
+<h1>Cart Items</h1>
+
+<div id="cartItems"></div>
+
+<h2>Bill Summary</h2>
+
+<p>Total Items: <span id="items"></span></p>
+<p>Total Amount: ₹<span id="total"></span></p>
+
+<script>
+
+let cart =
+JSON.parse(localStorage.getItem("cart")) || [];
+
+let cartDiv =
+document.getElementById("cartItems");
+
+let total = 0;
+
+cart.forEach(item => {
+
+    total += item.price;
+
+    let div = document.createElement("div");
+
+    div.innerHTML = `
+        <h3>${item.title}</h3>
+        <p>₹${item.price}</p>
+        <hr>
+    `;
+
+    cartDiv.appendChild(div);
+});
+
+document.getElementById("items").innerText =
+cart.length;
+
+document.getElementById("total").innerText =
+total;
+
+</script>
+
+</body>
+</html>

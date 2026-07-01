@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Product Details</title>
+</head>
+<body>
+
+<a href="index.html">Back</a>
+<a href="cart.html">Cart</a>
+
+<div id="product"></div>
+
+<script>
+let product =
+JSON.parse(localStorage.getItem("selectedProduct"));
+
+let div = document.getElementById("product");
+
+div.innerHTML = `
+    <img src="${product.thumbnail}" width="250">
+    <h2>${product.title}</h2>
+    <p>${product.description}</p>
+    <h3>Price: ₹${product.price}</h3>
+    <button onclick="addToCart()">Add To Cart</button>
+`;
+
+function addToCart(){
+
+    let cart =
+    JSON.parse(localStorage.getItem("cart")) || [];
+
+    cart.push(product);
+
+    localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+    );
+
+    alert("Added To Cart");
+}
+</script>
+
+</body>
+</html>
